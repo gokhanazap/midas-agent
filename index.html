@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark">
+<html lang="tr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,16 +11,16 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      background: var(--bg-dark);
-      color: var(--text-on-dark);
+      background: var(--surface-light);
+      color: var(--text-dark);
     }
 
     /* Top Bar */
     .atlas-topbar {
-      height: 54px;
+      height: 56px;
       padding: 0 18px;
-      background: var(--surface-dark);
-      border-bottom: 1px solid var(--border-dark);
+      background: var(--bg-light);
+      border-bottom: 1px solid var(--border-light);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -52,6 +52,7 @@
       font-weight: 700;
       font-size: 15px;
       letter-spacing: -0.02em;
+      color: var(--text-dark);
     }
 
     /* Ticker Pills */
@@ -73,9 +74,9 @@
       gap: 8px;
       padding: 6px 12px;
       border-radius: var(--radius-md);
-      background: var(--bg-dark);
-      border: 1px solid var(--border-dark);
-      color: var(--text-on-dark-muted);
+      background: var(--surface-light);
+      border: 1px solid var(--border-light);
+      color: var(--text-dark-2);
       font-family: var(--font-sans);
       font-size: 12.5px;
       font-weight: 600;
@@ -87,17 +88,17 @@
 
     .ticker-pill:hover {
       border-color: var(--midas-indigo-soft);
-      color: #FFFFFF;
+      background: #FFFFFF;
     }
 
     .ticker-pill.is-active {
-      background: rgba(73, 89, 234, 0.18);
+      background: var(--midas-indigo-tint);
       border-color: var(--midas-indigo);
-      color: #FFFFFF;
+      color: var(--text-dark);
     }
 
-    .ticker-pill .chg-up { color: var(--up); }
-    .ticker-pill .chg-down { color: var(--down); }
+    .ticker-pill .chg-up { color: #009E5C; }
+    .ticker-pill .chg-down { color: #D92D20; }
 
     .topbar-right {
       display: flex;
@@ -108,8 +109,8 @@
 
     .tf-group {
       display: inline-flex;
-      background: var(--bg-dark);
-      border: 1px solid var(--border-dark);
+      background: var(--surface-light);
+      border: 1px solid var(--border-light);
       border-radius: var(--radius-sm);
       padding: 2px;
       gap: 2px;
@@ -118,7 +119,7 @@
     .tf-btn {
       border: 0;
       background: transparent;
-      color: var(--text-on-dark-muted);
+      color: var(--text-muted);
       font-family: var(--font-sans);
       font-size: 11.5px;
       font-weight: 600;
@@ -128,8 +129,9 @@
     }
 
     .tf-btn.is-active {
-      background: var(--surface-dark-2);
-      color: #FFFFFF;
+      background: #FFFFFF;
+      color: var(--text-dark);
+      box-shadow: 0 1px 2px rgba(16, 17, 20, 0.08);
     }
 
     .market-pill {
@@ -138,11 +140,11 @@
       gap: 6px;
       padding: 5px 10px;
       border-radius: var(--radius-pill);
-      background: var(--bg-dark);
-      border: 1px solid var(--border-dark);
+      background: var(--surface-light);
+      border: 1px solid var(--border-light);
       font-size: 11.5px;
       font-weight: 600;
-      color: var(--text-on-dark-muted);
+      color: var(--text-muted);
     }
 
     /* Main Split-View: 72% Chart + 28% Midas Agent */
@@ -159,14 +161,14 @@
       flex-direction: column;
       min-width: 0;
       min-height: 0;
-      border-right: 1px solid var(--border-dark);
-      background: var(--bg-dark);
+      border-right: 1px solid var(--border-light);
+      background: #FFFFFF;
     }
 
     .chart-header {
       padding: 12px 18px;
-      border-bottom: 1px solid var(--border-dark);
-      background: var(--surface-dark);
+      border-bottom: 1px solid var(--border-light);
+      background: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -186,11 +188,12 @@
       font-size: 19px;
       font-weight: 800;
       letter-spacing: -0.02em;
+      color: var(--text-dark);
     }
 
     .symbol-name {
       font-size: 12.5px;
-      color: var(--text-on-dark-muted);
+      color: var(--text-muted);
       font-weight: 500;
     }
 
@@ -198,11 +201,12 @@
       font-size: 19px;
       font-weight: 700;
       margin-left: 6px;
+      color: var(--text-dark);
     }
 
     .symbol-chg {
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .ohlc-readout {
@@ -210,12 +214,12 @@
       align-items: center;
       gap: 14px;
       font-size: 12px;
-      color: var(--text-on-dark-muted);
+      color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
 
     .ohlc-readout b {
-      color: #FFFFFF;
+      color: var(--text-dark);
       font-weight: 600;
       margin-left: 3px;
     }
@@ -224,7 +228,7 @@
       flex: 1;
       position: relative;
       min-height: 0;
-      background: #101114;
+      background: #FFFFFF;
     }
 
     canvas#chartCanvas {
@@ -239,9 +243,9 @@
       position: absolute;
       top: 16px;
       left: 16px;
-      max-width: 340px;
-      background: rgba(22, 23, 28, 0.94);
-      border: 1px solid var(--midas-indigo);
+      max-width: 360px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--midas-indigo);
       border-radius: var(--radius-md);
       padding: 12px 14px;
       box-shadow: var(--shadow-md);
@@ -261,31 +265,31 @@
       justify-content: space-between;
       font-size: 12px;
       font-weight: 700;
-      color: var(--midas-indigo-soft);
+      color: var(--midas-indigo);
       margin-bottom: 6px;
     }
 
     .edu-callout__close {
       background: transparent;
       border: 0;
-      color: var(--text-on-dark-muted);
+      color: var(--text-muted);
       cursor: pointer;
-      font-size: 14px;
+      font-size: 15px;
       line-height: 1;
     }
 
     .edu-callout__body {
       font-size: 12.5px;
       line-height: 1.5;
-      color: #E6E9F0;
+      color: var(--text-dark-2);
     }
 
     /* Chart Bottom Bar: Active Drawings & Active Alerts */
     .chart-bottom-bar {
       min-height: 52px;
       padding: 8px 18px;
-      background: var(--surface-dark);
-      border-top: 1px solid var(--border-dark);
+      background: var(--surface-light);
+      border-top: 1px solid var(--border-light);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -306,7 +310,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--text-on-dark-muted);
+      color: var(--text-muted);
     }
 
     .chip-tag {
@@ -317,21 +321,21 @@
       border-radius: var(--radius-pill);
       font-size: 11.5px;
       font-weight: 600;
-      background: var(--surface-dark-2);
-      border: 1px solid var(--border-dark);
-      color: #FFFFFF;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      color: var(--text-dark);
     }
 
     .chip-tag--indigo {
-      background: rgba(73, 89, 234, 0.2);
-      border-color: rgba(144, 160, 255, 0.45);
-      color: #E4E7FF;
+      background: var(--midas-indigo-tint);
+      border-color: var(--midas-indigo-soft);
+      color: var(--midas-indigo);
     }
 
     .chip-tag button {
       background: transparent;
       border: 0;
-      color: var(--text-on-dark-muted);
+      color: var(--text-muted);
       cursor: pointer;
       font-size: 13px;
       line-height: 1;
@@ -339,26 +343,27 @@
     }
 
     .chip-tag button:hover {
-      color: #FFFFFF;
+      color: var(--text-dark);
     }
 
     .empty-strip {
       font-size: 12px;
-      color: var(--text-on-dark-muted);
+      color: var(--text-muted);
     }
 
     /* Right: Midas Agent Sidebar */
     .agent-panel {
       display: flex;
       flex-direction: column;
-      background: var(--surface-dark);
-      min-width: 310px;
+      background: var(--surface-light);
+      min-width: 320px;
       min-height: 0;
     }
 
     .agent-head {
       padding: 13px 16px;
-      border-bottom: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-light);
+      background: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -371,6 +376,7 @@
       gap: 8px;
       font-weight: 700;
       font-size: 14px;
+      color: var(--text-dark);
     }
 
     .agent-icon {
@@ -378,6 +384,7 @@
       height: 24px;
       border-radius: 7px;
       background: linear-gradient(135deg, var(--midas-indigo), var(--midas-indigo-hover));
+      color: #FFFFFF;
       display: grid;
       place-items: center;
       font-size: 12px;
@@ -390,15 +397,16 @@
       gap: 5px;
       font-size: 11px;
       font-weight: 600;
-      color: var(--up);
+      color: #009E5C;
       padding: 3px 8px;
       border-radius: var(--radius-pill);
-      background: rgba(0, 200, 117, 0.12);
+      background: rgba(0, 200, 117, 0.14);
     }
 
     .quick-prompts {
       padding: 10px 14px;
-      border-bottom: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-light);
+      background: #FFFFFF;
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
@@ -406,22 +414,22 @@
     }
 
     .quick-chip {
-      border: 1px solid var(--border-dark);
-      background: var(--bg-dark);
-      color: #D8DDE5;
+      border: 1px solid var(--border-light);
+      background: var(--surface-light);
+      color: var(--text-dark-2);
       font-family: var(--font-sans);
       font-size: 11.5px;
-      font-weight: 500;
+      font-weight: 600;
       padding: 5px 10px;
       border-radius: var(--radius-pill);
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
 
     .quick-chip:hover {
       border-color: var(--midas-indigo);
-      background: rgba(73, 89, 234, 0.15);
-      color: #FFFFFF;
+      background: var(--midas-indigo-tint);
+      color: var(--midas-indigo);
     }
 
     /* Chat Feed */
@@ -466,13 +474,15 @@
       background: var(--midas-indigo);
       color: #FFFFFF;
       border-bottom-right-radius: 4px;
+      box-shadow: var(--shadow-sm);
     }
 
     .msg--agent .bubble {
-      background: var(--surface-dark-2);
-      border: 1px solid var(--border-dark);
-      color: #EAEDF4;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      color: var(--text-dark);
       border-bottom-left-radius: 4px;
+      box-shadow: var(--shadow-sm);
     }
 
     .bubble ul {
@@ -485,22 +495,23 @@
     /* Human-in-the-Loop Confirmation Card */
     .confirm-card {
       width: 100%;
-      background: var(--bg-dark);
+      background: #FFFFFF;
       border: 1.5px solid var(--midas-indigo);
       border-radius: var(--radius-md);
       padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      box-shadow: var(--shadow-sm);
     }
 
     .confirm-card.is-done {
-      border-color: var(--up);
+      border-color: #00B86B;
       background: rgba(0, 200, 117, 0.06);
     }
 
     .confirm-card.is-cancelled {
-      border-color: var(--border-dark);
+      border-color: var(--border-light);
       opacity: 0.65;
     }
 
@@ -510,7 +521,11 @@
       justify-content: space-between;
       font-size: 12px;
       font-weight: 700;
-      color: var(--midas-indigo-soft);
+      color: var(--midas-indigo);
+    }
+
+    .confirm-card.is-done .confirm-card__head {
+      color: #009E5C;
     }
 
     .confirm-grid {
@@ -521,8 +536,8 @@
     }
 
     .confirm-cell {
-      background: var(--surface-dark);
-      border: 1px solid var(--border-dark);
+      background: var(--surface-light);
+      border: 1px solid var(--border-light);
       border-radius: 8px;
       padding: 6px 8px;
     }
@@ -530,12 +545,12 @@
     .confirm-cell span {
       display: block;
       font-size: 10px;
-      color: var(--text-on-dark-muted);
+      color: var(--text-muted);
     }
 
     .confirm-cell strong {
       font-size: 12px;
-      color: #FFFFFF;
+      color: var(--text-dark);
     }
 
     .confirm-actions {
@@ -564,9 +579,9 @@
     }
 
     .btn-cancel {
-      background: transparent;
-      border-color: var(--border-dark) !important;
-      color: var(--text-on-dark-muted);
+      background: #FFFFFF;
+      border-color: var(--border-light) !important;
+      color: var(--text-muted);
     }
 
     /* Voice Listening Banner */
@@ -578,11 +593,11 @@
       margin: 0 14px 8px;
       padding: 8px 12px;
       border-radius: var(--radius-md);
-      background: rgba(73, 89, 234, 0.18);
+      background: var(--midas-indigo-tint);
       border: 1px solid var(--midas-indigo);
       font-size: 12px;
       font-weight: 600;
-      color: #FFFFFF;
+      color: var(--midas-indigo);
     }
 
     .voice-wave.is-active {
@@ -600,7 +615,7 @@
       width: 3px;
       height: 6px;
       border-radius: 2px;
-      background: var(--midas-indigo-soft);
+      background: var(--midas-indigo);
       animation: bounceWave 0.7s infinite ease-in-out;
     }
 
@@ -616,12 +631,12 @@
     /* Composer */
     .agent-composer {
       padding: 12px 14px;
-      border-top: 1px solid var(--border-dark);
+      border-top: 1px solid var(--border-light);
       display: flex;
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
-      background: var(--surface-dark);
+      background: #FFFFFF;
     }
 
     .agent-input {
@@ -629,9 +644,9 @@
       height: 38px;
       padding: 0 12px;
       border-radius: var(--radius-md);
-      border: 1px solid var(--border-dark);
-      background: var(--bg-dark);
-      color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      background: var(--surface-light);
+      color: var(--text-dark);
       font-family: var(--font-sans);
       font-size: 13px;
       outline: none;
@@ -639,15 +654,16 @@
 
     .agent-input:focus {
       border-color: var(--midas-indigo);
+      background: #FFFFFF;
     }
 
     .icon-btn {
       width: 38px;
       height: 38px;
       border-radius: var(--radius-md);
-      border: 1px solid var(--border-dark);
-      background: var(--bg-dark);
-      color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      background: var(--surface-light);
+      color: var(--text-dark);
       display: grid;
       place-items: center;
       cursor: pointer;
@@ -657,12 +673,14 @@
 
     .icon-btn--voice.is-listening {
       background: var(--midas-indigo);
-      border-color: var(--midas-indigo-soft);
+      border-color: var(--midas-indigo);
+      color: #FFFFFF;
     }
 
     .icon-btn--send {
       background: var(--midas-indigo);
       border-color: var(--midas-indigo);
+      color: #FFFFFF;
       font-weight: 700;
     }
 
@@ -680,13 +698,13 @@
       }
       .chart-stage {
         border-right: 0;
-        border-bottom: 1px solid var(--border-dark);
+        border-bottom: 1px solid var(--border-light);
       }
       .canvas-wrap {
         height: 420px;
       }
       .agent-panel {
-        height: 520px;
+        height: 540px;
       }
     }
   </style>
@@ -767,10 +785,11 @@
       </div>
 
       <div class="quick-prompts">
-        <button class="quick-chip" type="button" data-prompt="Fibonacci çiz">📐 Fibonacci çiz</button>
-        <button class="quick-chip" type="button" data-prompt="Destek direnç ve MA20 çiz">📊 Destek/direnç + MA20</button>
-        <button class="quick-chip" type="button" data-prompt="Destekte alarm kur">🔔 Destekte alarm kur</button>
-        <button class="quick-chip" type="button" data-prompt="Bu grafiği bana öğret">🎓 Bu grafiği bana öğret</button>
+        <button class="quick-chip" type="button" data-prompt="Destek ve dirençleri bulmama yardım et">📊 Destek ve dirençleri bulmama yardım et</button>
+        <button class="quick-chip" type="button" data-prompt="Fibonacci ekle">📐 Fibonacci ekle</button>
+        <button class="quick-chip" type="button" data-prompt="%10 düşüş için alarm kur">🔔 %10 düşüş için alarm kur</button>
+        <button class="quick-chip" type="button" data-prompt="RSI ne demek, bu hissede ne diyor?">❓ RSI ne demek, bu hissede ne diyor?</button>
+        <button class="quick-chip" type="button" data-prompt="Bu grafikte şu an ne oluyor?">🧭 Bu grafikte şu an ne oluyor?</button>
         <button class="quick-chip" type="button" data-prompt="Çizimleri temizle">🧹 Temizle</button>
       </div>
 
@@ -789,7 +808,7 @@
           id="agentInput"
           type="text"
           autocomplete="off"
-          placeholder="Örn: Fibonacci çiz veya 130'a alarm kur..."
+          placeholder="Soru sor, çizim iste veya alarm kur..."
         />
         <button class="icon-btn icon-btn--voice" id="voiceBtn" type="button" title="Sesli Komut">🎤</button>
         <button class="icon-btn icon-btn--send" type="submit" title="Gönder">↑</button>
@@ -802,22 +821,22 @@
       const STOCKS = {
         NVDA: {
           code: 'NVDA', name: 'NVIDIA Corp.', currency: '$', price: 133.64, chg: '+%2.40', up: true,
-          seed: 101, base: 121.5, step: 0.9, support: 128.4, resistance: 138.2,
+          seed: 101, base: 121.5, step: 0.9, support: 128.4, resistance: 138.2, rsi: 58,
           eduNote: 'Son 61.8% Fibonacci geri çekilme bölgesinden (128.40$) hacimli alıcı tepkisi geldi. MA20 ortalamasının üzerinde kalınması kısa vadeli pozitif momentumu koruyor.'
         },
         THYAO: {
           code: 'THYAO', name: 'Türk Hava Yolları', currency: '₺', price: 312.50, chg: '+%1.80', up: true,
-          seed: 207, base: 289.0, step: 1.9, support: 302.0, resistance: 324.5,
+          seed: 207, base: 289.0, step: 1.9, support: 302.0, resistance: 324.5, rsi: 62,
           eduNote: '302₺ destek bandından gelen toparlanma sonrası fiyat MA20 üzerinde dengeleniyor. 324.50₺ direnci hacimli geçilirse yukarı trend teyidi güçlenir.'
         },
         TSLA: {
           code: 'TSLA', name: 'Tesla Inc.', currency: '$', price: 405.31, chg: '-%1.20', up: false,
-          seed: 319, base: 378.0, step: 2.6, support: 394.0, resistance: 422.8,
+          seed: 319, base: 378.0, step: 2.6, support: 394.0, resistance: 422.8, rsi: 44,
           eduNote: '422.80$ direncinden gelen kâr satışları fiyatı MA20 desteğine yaklaştırdı. 394$ seviyesi alıcıların savunduğu ana taban olarak izleniyor.'
         },
         AAPL: {
           code: 'AAPL', name: 'Apple Inc.', currency: '$', price: 244.86, chg: '+%0.90', up: true,
-          seed: 433, base: 231.5, step: 1.1, support: 238.5, resistance: 249.4,
+          seed: 433, base: 231.5, step: 1.1, support: 238.5, resistance: 249.4, rsi: 54,
           eduNote: 'Yatay sıkışma bandının üst sınırına yakın ilerliyor. MA20 eğrisinin yukarı dönmesi kırılım ihtimalini destekleyen sade bir trend sinyalidir.'
         }
       };
@@ -904,7 +923,7 @@
         document.getElementById('symPrice').textContent = fmtPrice(st.price, st);
         const chgEl = document.getElementById('symChg');
         chgEl.textContent = st.chg;
-        chgEl.style.color = st.up ? 'var(--up)' : 'var(--down)';
+        chgEl.style.color = st.up ? '#009E5C' : '#D92D20';
         updateOHLC(state.candles[state.candles.length - 1]);
       }
 
@@ -928,7 +947,7 @@
         }
         renderStrips();
         drawChart();
-        addAgentMessage(`Bağlam <strong>${code}</strong> hissesine güncellendi. Grafik üstünde çizim, alarm veya analiz eğitimi isteyebilirsin.`);
+        addAgentMessage(`Bağlam <strong>${code}</strong> hissesine güncellendi. Grafik üstünde destek/direnç, Fibonacci, alarm veya soru sorabilirsin.`);
       }
 
       function renderStrips() {
@@ -988,7 +1007,7 @@
         const w = rect.width;
         const h = rect.height;
         const padL = 18;
-        const padR = 78;
+        const padR = 82;
         const padT = 22;
         const padB = 34;
         const plotW = w - padL - padR;
@@ -996,7 +1015,8 @@
         const candles = state.candles;
         const st = STOCKS[state.activeSymbol];
 
-        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
 
         let minP = Math.min(...candles.map(c => c.low), st.support);
         let maxP = Math.max(...candles.map(c => c.high), st.resistance);
@@ -1012,34 +1032,41 @@
         const priceForY = (y) => maxP - ((y - padT) / plotH) * (maxP - minP);
         const stepX = plotW / candles.length;
 
-        // Grid lines + right price axis
+        // Light grid lines + right price axis
         ctx.font = '600 11px Inter, sans-serif';
         for (let g = 0; g <= 5; g++) {
           const gy = padT + (plotH / 5) * g;
           const gp = priceForY(gy);
-          ctx.strokeStyle = 'rgba(43, 42, 53, 0.7)';
+          ctx.strokeStyle = '#E5E9F0';
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(padL, gy);
           ctx.lineTo(w - padR, gy);
           ctx.stroke();
 
-          ctx.fillStyle = '#A1A7B2';
+          ctx.fillStyle = '#697180';
           ctx.textAlign = 'left';
           ctx.fillText(fmtPrice(gp, st), w - padR + 8, gy + 4);
         }
 
-        // Fibonacci Retracement Overlay
+        // Right axis separator
+        ctx.strokeStyle = '#D8DDE5';
+        ctx.beginPath();
+        ctx.moveTo(w - padR, padT);
+        ctx.lineTo(w - padR, padT + plotH);
+        ctx.stroke();
+
+        // Fibonacci Retracement Overlay (Light Mode high contrast)
         if (state.overlays.fib) {
           const hi = Math.max(...candles.map(c => c.high));
           const lo = Math.min(...candles.map(c => c.low));
           const levels = [
-            { r: 0, lbl: '0.0%', c: 'rgba(144, 160, 255, 0.75)', bg: 'rgba(73, 89, 234, 0.05)' },
-            { r: 0.236, lbl: '23.6%', c: 'rgba(0, 200, 117, 0.75)', bg: 'rgba(0, 200, 117, 0.05)' },
-            { r: 0.382, lbl: '38.2%', c: 'rgba(252, 185, 0, 0.8)', bg: 'rgba(252, 185, 0, 0.05)' },
-            { r: 0.5, lbl: '50.0%', c: 'rgba(144, 160, 255, 0.9)', bg: 'rgba(73, 89, 234, 0.09)' },
-            { r: 0.618, lbl: '61.8% (Altın Oran)', c: '#6D7AEE', bg: 'rgba(73, 89, 234, 0.14)' },
-            { r: 1, lbl: '100%', c: 'rgba(234, 57, 67, 0.75)', bg: 'transparent' }
+            { r: 0, lbl: '0.0%', c: '#4959EA', bg: 'rgba(73, 89, 234, 0.05)' },
+            { r: 0.236, lbl: '23.6%', c: '#009E5C', bg: 'rgba(0, 184, 107, 0.05)' },
+            { r: 0.382, lbl: '38.2%', c: '#B45309', bg: 'rgba(245, 158, 11, 0.06)' },
+            { r: 0.5, lbl: '50.0%', c: '#4959EA', bg: 'rgba(73, 89, 234, 0.09)' },
+            { r: 0.618, lbl: '61.8% (Altın Oran)', c: '#3744C8', bg: 'rgba(73, 89, 234, 0.14)' },
+            { r: 1, lbl: '100%', c: '#D92D20', bg: 'transparent' }
           ];
           levels.forEach((lv, i) => {
             const p = hi - (hi - lo) * lv.r;
@@ -1060,7 +1087,7 @@
             ctx.setLineDash([]);
 
             ctx.fillStyle = lv.c;
-            ctx.font = '600 10.5px Inter, sans-serif';
+            ctx.font = '700 10.5px Inter, sans-serif';
             ctx.fillText(`Fib ${lv.lbl} · ${fmtPrice(p, st)}`, padL + 8, y - 4);
           });
         }
@@ -1070,29 +1097,29 @@
           const drawSR = (price, label, color) => {
             const y = yForPrice(price);
             ctx.strokeStyle = color;
-            ctx.lineWidth = 1.6;
+            ctx.lineWidth = 1.8;
             ctx.beginPath();
             ctx.moveTo(padL, y);
             ctx.lineTo(w - padR, y);
             ctx.stroke();
 
             ctx.fillStyle = color;
-            ctx.fillRect(padL + 8, y - 18, 148, 16);
-            ctx.fillStyle = '#101114';
+            ctx.fillRect(padL + 8, y - 18, 152, 16);
+            ctx.fillStyle = '#FFFFFF';
             ctx.font = '700 10.5px Inter, sans-serif';
             ctx.fillText(`${label}: ${fmtPrice(price, st)}`, padL + 13, y - 6);
           };
-          drawSR(st.support, 'DESTEK', '#00C875');
-          drawSR(st.resistance, 'DİRENÇ', '#EA3943');
+          drawSR(st.support, 'DESTEK', '#009E5C');
+          drawSR(st.resistance, 'DİRENÇ', '#D92D20');
         }
 
         // Volume Bars (bottom 18% of plot)
         const maxVol = Math.max(...candles.map(c => c.vol));
         candles.forEach((c, i) => {
           const x = padL + i * stepX + stepX * 0.5;
-          const vh = (c.vol / maxVol) * (plotH * 0.17);
+          const vh = (c.vol / maxVol) * (plotH * 0.16);
           const isUp = c.close >= c.open;
-          ctx.fillStyle = isUp ? 'rgba(0, 200, 117, 0.22)' : 'rgba(234, 57, 67, 0.22)';
+          ctx.fillStyle = isUp ? 'rgba(0, 184, 107, 0.20)' : 'rgba(229, 57, 53, 0.20)';
           ctx.fillRect(x - stepX * 0.3, padT + plotH - vh, stepX * 0.6, vh);
         });
 
@@ -1101,7 +1128,7 @@
         candles.forEach((c, i) => {
           const cx = padL + i * stepX + stepX * 0.5;
           const isUp = c.close >= c.open;
-          const color = isUp ? '#00C875' : '#EA3943';
+          const color = isUp ? '#00B86B' : '#E53935';
           const yHigh = yForPrice(c.high);
           const yLow = yForPrice(c.low);
           const yOpen = yForPrice(c.open);
@@ -1122,7 +1149,7 @@
 
         // MA20 Curve
         if (state.overlays.ma20) {
-          ctx.strokeStyle = '#90A0FF';
+          ctx.strokeStyle = '#4959EA';
           ctx.lineWidth = 2.2;
           ctx.beginPath();
           let started = false;
@@ -1139,9 +1166,9 @@
 
           const lastSlice = candles.slice(candles.length - 20);
           const lastAvg = lastSlice.reduce((a, b) => a + b.close, 0) / lastSlice.length;
-          ctx.fillStyle = '#90A0FF';
+          ctx.fillStyle = '#4959EA';
           ctx.font = '700 11px Inter, sans-serif';
-          ctx.fillText(`MA20 · ${fmtPrice(lastAvg, st)}`, w - padR - 115, yForPrice(lastAvg) - 8);
+          ctx.fillText(`MA20 · ${fmtPrice(lastAvg, st)}`, w - padR - 118, yForPrice(lastAvg) - 8);
         }
 
         // Approved Alerts Overlay
@@ -1157,10 +1184,10 @@
           ctx.setLineDash([]);
 
           ctx.fillStyle = '#4959EA';
-          ctx.fillRect(w - padR - 134, ay - 20, 128, 18);
+          ctx.fillRect(w - padR - 138, ay - 20, 132, 18);
           ctx.fillStyle = '#FFFFFF';
           ctx.font = '700 10.5px Inter, sans-serif';
-          ctx.fillText(`🔔 Alarm: ${fmtPrice(al.price, st)}`, w - padR - 128, ay - 7);
+          ctx.fillText(`🔔 Alarm: ${fmtPrice(al.price, st)}`, w - padR - 132, ay - 7);
         });
 
         // Education Pin on Key Turning Candle (#34)
@@ -1185,9 +1212,9 @@
 
         // Current Price Badge on Axis
         const lastY = yForPrice(st.price);
-        ctx.fillStyle = st.up ? '#00C875' : '#EA3943';
-        ctx.fillRect(w - padR + 4, lastY - 10, 68, 20);
-        ctx.fillStyle = '#101114';
+        ctx.fillStyle = st.up ? '#009E5C' : '#D92D20';
+        ctx.fillRect(w - padR + 4, lastY - 10, 72, 20);
+        ctx.fillStyle = '#FFFFFF';
         ctx.font = '700 11px Inter, sans-serif';
         ctx.fillText(fmtPrice(st.price, st), w - padR + 8, lastY + 4);
 
@@ -1196,7 +1223,7 @@
           const hc = candles[state.hoverIdx];
           const hx = padL + state.hoverIdx * stepX + stepX * 0.5;
           const hy = yForPrice(hc.close);
-          ctx.strokeStyle = 'rgba(161, 167, 178, 0.55)';
+          ctx.strokeStyle = 'rgba(105, 113, 128, 0.45)';
           ctx.lineWidth = 1;
           ctx.setLineDash([4, 4]);
           ctx.beginPath();
@@ -1207,8 +1234,8 @@
           ctx.stroke();
           ctx.setLineDash([]);
 
-          ctx.fillStyle = '#2B2A35';
-          ctx.fillRect(w - padR + 4, hy - 10, 68, 20);
+          ctx.fillStyle = '#101114';
+          ctx.fillRect(w - padR + 4, hy - 10, 72, 20);
           ctx.fillStyle = '#FFFFFF';
           ctx.fillText(fmtPrice(hc.close, st), w - padR + 8, hy + 4);
         }
@@ -1219,7 +1246,7 @@
         const rect = canvas.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const padL = 18;
-        const padR = 78;
+        const padR = 82;
         const plotW = rect.width - padL - padR;
         if (x < padL || x > rect.width - padR) {
           state.hoverIdx = null;
@@ -1319,7 +1346,21 @@
           eduCallout.classList.remove('is-visible');
           renderStrips();
           drawChart();
-          addAgentMessage('Tüm grafik çizimleri temizlendi. Yeni bir analiz isteyebilirsin.');
+          addAgentMessage('Tüm grafik çizimleri temizlendi. Yeni bir soru veya çizim isteyebilirsin.');
+          return;
+        }
+
+        // Percentage-based alert (e.g. "%10 düşüş için alarm kur" or "%5 yükseliş")
+        const pctMatch = text.match(/%\s*(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s*%/);
+        if ((q.includes('alarm') || q.includes('düşüş') || q.includes('yükseliş') || q.includes('haber')) && pctMatch) {
+          const pctVal = parseFloat((pctMatch[1] || pctMatch[2]).replace(',', '.'));
+          const isUp = q.includes('yüksel') || q.includes('çık') || q.includes('art');
+          const target = isUp
+            ? Number((st.price * (1 + pctVal / 100)).toFixed(2))
+            : Number((st.price * (1 - pctVal / 100)).toFixed(2));
+          const cond = isUp ? `%${pctVal} Yükseliş` : `%${pctVal} Düşüş`;
+          addAgentMessage(`<strong>${st.code}</strong> güncel fiyatı (${fmtPrice(st.price, st)}) üzerinden <strong>${cond}</strong> hesabı ile hedef seviye <strong>${fmtPrice(target, st)}</strong> olarak hazırlandı. Onayını bekliyorum:`);
+          addAlertConfirmCard(st, target, cond);
           return;
         }
 
@@ -1328,7 +1369,34 @@
           renderStrips();
           drawChart();
           addAgentMessage(
-            `<strong>${st.code}</strong> için Fibonacci geri çekilme seviyeleri çizildi.<ul><li><strong>61.8% Altın Oran</strong> genellikle alıcıların en güçlü tepki verdiği ana destek bölgesidir.</li></ul>`
+            `<strong>${st.code}</strong> için Fibonacci geri çekilme seviyeleri eklendi.<ul><li><strong>61.8% Altın Oran</strong> genellikle alıcıların en güçlü tepki verdiği ana destek bölgesidir.</li></ul>`
+          );
+          return;
+        }
+
+        if (q.includes('rsi')) {
+          state.overlays.edu = true;
+          eduBody.textContent = `${st.code} güncel RSI değeri ${st.rsi} seviyesinde. ${st.eduNote}`;
+          eduCallout.classList.add('is-visible');
+          renderStrips();
+          drawChart();
+          const rsiState = st.rsi >= 70 ? 'aşırı alım (pahalı)' : st.rsi <= 30 ? 'aşırı satım (ucuz)' : 'dengeli / nötr';
+          addAgentMessage(
+            `<strong>RSI</strong>, hissenin son günlerde fazla alınıp alınmadığını (0–100 arası) ölçer; 30 altı ucuzluk, 70 üstü aşırı şişme sinyalidir.<ul><li><strong>${st.code} RSI (${st.rsi}):</strong> Şu an <strong>${rsiState}</strong> bölgede, panik veya aşırı ısınma yok.</li></ul>`
+          );
+          return;
+        }
+
+        if (q.includes('ne oluyor') || q.includes('özet') || q.includes('durum') || q.includes('yorum')) {
+          state.overlays.sr = true;
+          state.overlays.ma20 = true;
+          state.overlays.edu = true;
+          eduBody.textContent = st.eduNote;
+          eduCallout.classList.add('is-visible');
+          renderStrips();
+          drawChart();
+          addAgentMessage(
+            `<strong>${st.code}</strong> grafik özeti:<ul><li><strong>Destek Tabanı:</strong> ${fmtPrice(st.support, st)}</li><li><strong>Direnç Tavanı:</strong> ${fmtPrice(st.resistance, st)}</li><li><strong>Trend:</strong> Fiyat 20 günlük ortalama (MA20) etrafında dengeleniyor.</li></ul>`
           );
           return;
         }
@@ -1348,18 +1416,18 @@
           return;
         }
 
-        if (q.includes('destek') || q.includes('direnç') || q.includes('ma20') || q.includes('ortalama') || q.includes('çiz')) {
+        if (q.includes('destek') || q.includes('direnç') || q.includes('ma20') || q.includes('ortalama') || q.includes('çiz') || q.includes('bul')) {
           state.overlays.sr = true;
           state.overlays.ma20 = true;
           renderStrips();
           drawChart();
           addAgentMessage(
-            `<strong>${st.code}</strong> grafiğine <strong>Destek (${fmtPrice(st.support, st)})</strong>, <strong>Direnç (${fmtPrice(st.resistance, st)})</strong> ve <strong>MA20</strong> eklendi.`
+            `<strong>${st.code}</strong> grafiğine <strong>Destek (${fmtPrice(st.support, st)})</strong>, <strong>Direnç (${fmtPrice(st.resistance, st)})</strong> ve <strong>MA20</strong> çizildi. Alıcılar ${fmtPrice(st.support, st)} bandını savunuyor.`
           );
           return;
         }
 
-        if (q.includes('öğret') || q.includes('nedir') || q.includes('rsi') || q.includes('anlat') || q.includes('neden') || q.includes('eğitim')) {
+        if (q.includes('öğret') || q.includes('nedir') || q.includes('anlat') || q.includes('neden') || q.includes('eğitim')) {
           state.overlays.sr = true;
           state.overlays.ma20 = true;
           state.overlays.edu = true;
@@ -1375,14 +1443,14 @@
 
         if (q.includes('al') || q.includes('sat') || q.includes('emir') || q.includes('bot')) {
           addAgentMessage(
-            `<strong>Faz 2 Vizyonu:</strong> Doğal dille onaylı emir ve kişisel trading botları bir sonraki aşamada açılacak. Şu an Day-1 kapsamında grafik çizimi, onaylı alarm ve anlık eğitim aktif.`
+            `<strong>Faz 2 Vizyonu:</strong> Doğal dille onaylı emir ve kişisel trading botları bir sonraki aşamada açılacak. Şu an Day-1 kapsamında grafik çizimi, onaylı alarm ve anlık soru-cevap aktif.`
           );
           return;
         }
 
         // Default helpful response
         addAgentMessage(
-          `Bunu senin için <strong>${st.code}</strong> grafiğinde uygulayabilirim. Örnek olarak: <em>"Fibonacci çiz"</em>, <em>"Destek direnç ve MA20 ekle"</em> veya <em>"${Math.round(st.support)}'a alarm kur"</em> yazabilirsin.`
+          `Bunu <strong>${st.code}</strong> için hemen uygulayabilirim. Örneğin: <em>"Destek ve dirençleri bulmama yardım et"</em>, <em>"Fibonacci ekle"</em> veya <em>"%10 düşüş için alarm kur"</em> diyebilirsin.`
         );
       }
 
@@ -1401,9 +1469,9 @@
 
       // Voice Command Simulation
       const VOICE_DEMOS = [
-        () => `${state.activeSymbol} için Fibonacci çiz`,
-        () => `${Math.round(STOCKS[state.activeSymbol].support)} seviyesine düşerse alarm kur`,
-        () => `Bu grafiği bana sade şekilde öğret`
+        () => `Destek ve dirençleri bulmama yardım et`,
+        () => `%10 düşüş için alarm kur`,
+        () => `Fibonacci ekle`
       ];
 
       voiceBtn.addEventListener('click', () => {
@@ -1445,7 +1513,7 @@
       function initChat() {
         agentFeed.innerHTML = '';
         addAgentMessage(
-          `Merhaba! Ben <strong>Midas Agent</strong>. Onlarca menü gezmeden grafikte çizim yapabilir, onaylı alarm kurabilir veya bu hisseyi benden öğrenebilirsin.<br><br>Yukarıdaki hazır komutlardan birine tıkla ya da 🎤 sesle söyle.`
+          `Merhaba! Ben <strong>Midas Agent</strong>. Karmaşık menülerde kaybolmadan grafiğe çizim ekleyebilir, onaylı alarm kurabilir veya doğrudan soru sorabilirsin.<br><br>Yukarıdaki hazır sorulardan birine tıkla ya da 🎤 sesle söyle.`
         );
       }
 
