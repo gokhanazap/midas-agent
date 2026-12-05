@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Midas Agent — Web Platformu Case Study</title>
+  <link rel="stylesheet" href="midas-tokens.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Top Bar */
+    .topbar {
+      height: 60px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-elevated);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--midas-indigo);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: var(--shadow-indigo);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slide-counter {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Deck Viewport */
+    .deck-main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    .slide.is-active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Header & Typography */
+    .slide-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--midas-indigo);
+      margin-bottom: 10px;
+    }
+
+    [data-theme="dark"] .slide-eyebrow {
+      color: var(--midas-indigo-soft);
+    }
+
+    .slide-title {
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .slide-subtitle {
+      margin-top: 8px;
+      font-size: 15px;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 26px 0 18px;
+    }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-sub);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    /* Cover Slide */
+    .cover-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 20px;
+      height: 100%;
+      position: relative;
+    }
+
+    .cover-glow {
+      position: absolute;
+      right: -120px;
+      top: -120px;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(73, 89, 234, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cover-title {
+      font-size: clamp(42px, 5vw, 68px);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+    }
+
+    .cover-lead {
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 500;
+      color: var(--text-sub);
+      max-width: 760px;
+      line-height: 1.45;
+    }
+
+    /* Content Cards */
+    .deck-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .deck-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .deck-card__title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .deck-card__text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .quote-box {
+      border-left: 3px solid var(--midas-indigo);
+      padding: 12px 14px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      background: var(--surface-elevated);
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--text);
+      font-style: italic;
+    }
+
+    .sublabel {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--midas-indigo);
+      margin-top: 4px;
+    }
+
+    [data-theme="dark"] .sublabel {
+      color: var(--midas-indigo-soft);
+    }
+
+    .why-text {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-sub);
+    }
+
+    /* Feature Hero & Vision Strip */
+    .feature-hero {
+      padding: 18px 22px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(73, 89, 234, 0.3);
+      background: rgba(73, 89, 234, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    [data-theme="dark"] .feature-hero {
+      background: rgba(73, 89, 234, 0.14);
+    }
+
+    .feature-hero h3 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .feature-hero p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .prompt-chip {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--midas-indigo);
+    }
+
+    [data-theme="dark"] .prompt-chip {
+      color: var(--midas-indigo-soft);
+    }
+
+    .vision-strip {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13.5px;
+    }
+
+    /* Abstract Layout Wireframe (Slide 6) */
+    .mockup-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+      height: 100%;
+      align-items: stretch;
+    }
+
+    .wireframe-shell {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 290px;
+    }
+
+    .wireframe-top {
+      height: 30px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .wireframe-split {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 72fr 28fr;
+      gap: 10px;
+    }
+
+    .wireframe-chart {
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .wireframe-bars {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      padding: 16px 0 8px;
+    }
+
+    .wireframe-bars span {
+      flex: 1;
+      border-radius: 6px 6px 0 0;
+      background: rgba(73, 89, 234, 0.16);
+      border-top: 2px solid var(--midas-indigo);
+    }
+
+    .wireframe-agent {
+      border-radius: var(--radius-md);
+      background: rgba(73, 89, 234, 0.08);
+      border: 1.5px solid var(--midas-indigo);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wireframe-pill {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .wireframe-approve {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--midas-indigo);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .rationale-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .rationale-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .rationale-item strong {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .rationale-item span {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-sub);
+    }
+
+    /* Bottom Navigation */
+    .deck-nav {
+      padding: 0 24px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      border: 0;
+      background: var(--border);
+      cursor: pointer;
+      transition: width 0.18s ease, background-color 0.18s ease;
+    }
+
+    .dot.is-active {
+      width: 24px;
+      background: var(--midas-indigo);
+    }
+
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    @media (max-width: 900px) {
+      .mockup-grid, .wireframe-split {
+        grid-template-columns: 1fr;
+      }
+      .feature-hero, .vision-strip {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .kbd-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">M</div>
+      <span>Midas Case Study</span>
+      <span class="midas-badge">Midas Agent</span>
+    </div>
+
+    <div class="topbar-actions">
+      <span class="slide-counter" id="slideCounter">01 / 07</span>
+      <button class="midas-btn midas-btn--ghost" id="themeToggle" type="button" title="Tema Değiştir (T)">Tema: Açık</button>
+      <button class="midas-btn midas-btn--ghost" id="fullscreenToggle" type="button" title="Tam Ekran (F)">Tam Ekran</button>
+    </div>
+  </header>
+
+  <main class="deck-main">
+    <section class="slide-stage" aria-label="Sunum Slaytları">
+
+      <!-- SLAYT 1: KAPAK -->
+      <article class="slide is-active" data-slide="1">
+        <div class="cover-wrap">
+          <div class="cover-glow"></div>
+          <span class="midas-badge">Midas Web Platformu · Case Study</span>
+          <h1 class="cover-title">Midas Agent</h1>
+          <p class="cover-lead">
+            Midas'ın mobil sadeliğini, doğal dil ve ses destekli yapay zeka asistanıyla web'in gücüne taşıyoruz.
+          </p>
+        </div>
+        <footer class="slide-footer">
+          <span>Day-1 Web Stratejisi</span>
+          <span>Sonraki: 01 · Persona Profili →</span>
+        </footer>
+      </article>
+
+      <!-- SLAYT 2: 01 · PERSONA PROFİLİ -->
+      <article class="slide" data-slide="2">
+        <header>
+          <div class="slide-eyebrow">Bölüm 01 · Persona</div>
+          <h2 class="slide-title">01 · Persona Profili</h2>
+          <p class="slide-subtitle">Midas mobilden web analizine geçmek isteyen yarı-aktif yatırımcı</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="deck-card">
+              <div class="deck-card__head">
+                <h3 class="deck-card__title">Kim?</h3>
+                <span class="midas-badge">Profil</span>
+              </div>
+              <p class="deck-card__text">
+                24–38 yaş arası, gün boyu bilgisayar başında çalışan; Midas mobille yatırıma alışmış ama artık daha bilinçli analiz yapmak isteyen yatırımcı.
+              </p>
+            </div>
+
+            <div class="deck-card">
+              <div class="deck-card__head">
+                <h3 class="deck-card__title">Bugün Nasıl Yatırım Yapıyor?</h3>
+                <span class="midas-badge">Davranış</span>
+              </div>
+              <p class="deck-card__text">
+                Al-sat işlemlerini Midas mobilde kolayca yapıyor; grafik incelemek ve alarm kurmak için web'e geçince TradingView / Midas Atlas ekranlarında kayboluyor.
+              </p>
+            </div>
+
+            <div class="deck-card">
+              <div class="deck-card__head">
+                <h3 class="deck-card__title">Neden Özellikle Web?</h3>
+                <span class="midas-badge">Web İhtiyacı</span>
+              </div>
+              <p class="deck-card__text">
+                Geniş ekranda grafik incelemek, çizim yapmak, alarm yönetmek ve piyasayı öğrenerek ilerlemek istiyor — küçük telefon ekranı buna yetmiyor.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>01 · Persona Profili</span>
+          <span>Sonraki: 02 · Problem Tanımı →</span>
+        </footer>
+      </article>
+
+      <!-- SLAYT 3: 02 · PROBLEM TANIMI -->
+      <article class="slide" data-slide="3">
+        <header>
+          <div class="slide-eyebrow">Bölüm 02 · Problem</div>
+          <h2 class="slide-title">02 · Problem Tanımı</h2>
+          <p class="slide-subtitle">Web güçlü ama fazla karmaşık; mobil ise derin analiz için yetersiz</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="deck-card">
+              <div class="deck-card__head">
+                <h3 class="deck-card__title">01 · Arayüz Karmaşası</h3>
+                <span class="midas-badge">01</span>
+              </div>
+              <div class="quote-box">
+                "Midas mobilde her şey çok basit ama web'e geçince TradingView açmış gibi oluyorum; onlarca indikatör ve aracın içinde kayboluyorum."
+              </div>
+              <div class="sublabel">Mobil Neden Yetmiyor?</div>
+              <p class="why-text">Derin analiz için geniş ekran şart, ancak mevcut web arayüzleri bilen kullanıcıyı bile zorluyor.</p>
+            </div>
+
+            <div class="deck-card">
+              <div class="deck-card__head">
+                <h3 class="deck-card__title">02 · Çizim &amp; Alarm Bariyeri</h3>
+                <span class="midas-badge">02</span>
+              </div>
+              <div class="quote-box">
+                "Fibonacci ya da destek-direnç çizmek, koşullu alarm kurmak istiyorum ama hem bilmiyorum hem de her işlem için onlarca menü geziyorum."
+              </div>
+              <div class="sublabel">Mobil Neden Yetmiyor?</div>
+              <p class="why-text">6 inç ekranda parmakla hassas çizim yapmak ve çoklu alarm yönetmek mümkün değil.</p>
+            </div>
+
+            <div class="deck-card">
+              <div class="deck-card__head">
+                <h3 class="deck-card__title">03 · Öğrenme Kopukluğu</h3>
+                <span class="midas-badge">03</span>
+              </div>
+              <div class="quote-box">
+                "Bir indikatörün ne işe yaradığını anlamak için grafikten çıkıp dışarıda araştırıyorum; anlık grafik üstünde öğrenemiyorum."
+              </div>
+              <div class="sublabel">Mobil Neden Yetmiyor?</div>
+              <p class="why-text">Küçük ekranda aynı anda hem canlı grafik hem bağlamsal rehber/eğitim yan yana duramıyor.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>02 · Problem Tanımı</span>
+          <span>Sonraki: 03 · Çözüm Önerisi →</span>
+        </footer>
+      </article>
+
+      <!-- SLAYT 4: 03 · ÇÖZÜM ÖNERİSİ: MİDAS AGENT -->
+      <article class="slide" data-slide="4">
+        <header>
+          <div class="slide-eyebrow">Bölüm 03 · Key Feature</div>
+          <h2 class="slide-title">03 · Çözüm Önerisi: Midas Agent</h2>
+          <p class="slide-subtitle">Onlarca menü yerine tek kenar paneli: Sen söyle, Agent uygulasın, sen onayla</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="feature-hero">
+            <div>
+              <h3>Kenar Panelinde Doğal Dil &amp; Ses Destekli Midas Agent</h3>
+              <p>Yazıyla veya sesli komutla iste; karmaşık grafik ve takip araçlarını senin yerine kurup onayına sunsun.</p>
+            </div>
+            <span class="midas-badge midas-badge--solid">Day-1 Key Feature</span>
+          </div>
+
+          <div class="grid-3">
+            <div class="deck-card">
+              <h3 class="deck-card__title">Grafik &amp; Çizim Otomasyonu</h3>
+              <div class="prompt-chip">"Fibonacci çiz, 20 günlük ortalama ekle"</div>
+              <p class="why-text">İndikatör veya çizim aracı aramadan, doğal dille grafik üstünde anında görsel analiz.</p>
+            </div>
+
+            <div class="deck-card">
+              <h3 class="deck-card__title">Onaylı Alarm &amp; Takip</h3>
+              <div class="prompt-chip">"130$ desteğine değerse alarm kur"</div>
+              <p class="why-text">Agent koşulu ve seviyeyi hazırlar; kullanıcı tek tıkla onaylayarak kontrolü elinde tutar.</p>
+            </div>
+
+            <div class="deck-card">
+              <h3 class="deck-card__title">Bağlam İçi Borsa Eğitimi</h3>
+              <div class="prompt-chip">"Bu indikatör burada ne anlatıyor?"</div>
+              <p class="why-text">Grafikten çıkmadan, o an baktığın hisse üzerinden canlı olarak borsa ve analiz öğretir.</p>
+            </div>
+          </div>
+
+          <div class="vision-strip">
+            <div><strong>Gelecek Vizyonu (Faz 2+):</strong> Aynı arayüz üzerinden doğal dille onaylı alım-satım emirleri ve kişiselleştirilmiş trading botları.</div>
+            <span class="midas-badge">Yol Haritası</span>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>03 · Çözüm Önerisi: Midas Agent</span>
+          <span>Sonraki: 04 · Önceliklendirme →</span>
+        </footer>
+      </article>
+
+      <!-- SLAYT 5: 04 · ÖNCELİKLENDİRME -->
+      <article class="slide" data-slide="5">
+        <header>
+          <div class="slide-eyebrow">Bölüm 04 · Önceliklendirme</div>
+          <h2 class="slide-title">04 · Neden İlk Gün (Day-1) Bu Özellik?</h2>
+          <p class="slide-subtitle">Web'i "zorlaşmış bir terminal" değil, Midas kadar sade bir güç merkezi yapar</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="deck-card">
+              <div class="deck-card__head">
+                <h3 class="deck-card__title">Midas DNA'sıyla Uyum</h3>
+                <span class="midas-badge">Marka Farkı</span>
+              </div>
+              <p class="deck-card__text">
+                Midas mobilde karmaşık finansı sadeleştirerek kazandı. Web'de de farkı daha çok buton değil, <strong>Midas Agent ile sıfır karmaşa</strong> yaratır.
+              </p>
+            </div>
+
+            <div class="deck-card">
+              <div class="deck-card__head">
+                <h3 class="deck-card__title">Web'e Özgü Değer</h3>
+                <span class="midas-badge">Geniş Ekran</span>
+              </div>
+              <p class="deck-card__text">
+                Geniş ekranda canlı grafik + sağda etkileşimli Agent (çizim, alarm, anlık eğitim) mobilde yapılamayan, yalnızca web'de parlayan bir deneyimdir.
+              </p>
+            </div>
+
+            <div class="deck-card">
+              <div class="deck-card__head">
+                <h3 class="deck-card__title">Day-1 Stratejik Etki</h3>
+                <span class="midas-badge">Öncelik #1</span>
+              </div>
+              <p class="deck-card__text">
+                Mobilden web'e geçişteki öğrenme bariyerini ilk günden kırar; ileri fazlarda doğal dille emir ve bot altyapısının temelini atar.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>04 · Önceliklendirme</span>
+          <span>Sonraki: 05 · Web Arayüz Yaklaşımı →</span>
+        </footer>
+      </article>
+
+      <!-- SLAYT 6: 05 · WEB ARAYÜZ YAKLAŞIMI & TASARIM KARARLARI -->
+      <article class="slide" data-slide="6">
+        <header>
+          <div class="slide-eyebrow">Bölüm 05 · Arayüz &amp; UX</div>
+          <h2 class="slide-title">05 · Web Arayüz Yaklaşımı &amp; Tasarım Kararları</h2>
+          <p class="slide-subtitle">Geniş grafik alanını bozmayan sabit kenar paneli mimarisi</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="mockup-grid">
+            <div class="wireframe-shell" aria-label="Soyut Yerleşim Şeması">
+              <div class="wireframe-top">
+                <span>Midas Web · Üst Bar (Sembol &amp; Zaman Aralığı)</span>
+                <span>Split-View</span>
+              </div>
+              <div class="wireframe-split">
+                <div class="wireframe-chart">
+                  <div>
+                    <div class="sublabel" style="margin-top: 0;">%72 · Geniş Grafik &amp; Analiz Alanı</div>
+                    <p class="why-text" style="margin-top: 4px;">Agent'ın çizdiği Fibonacci, trend ve alarm seviyeleri burada canlı görünür.</p>
+                  </div>
+                  <div class="wireframe-bars" aria-hidden="true">
+                    <span style="height: 36%;"></span>
+                    <span style="height: 54%;"></span>
+                    <span style="height: 46%;"></span>
+                    <span style="height: 68%;"></span>
+                    <span style="height: 60%;"></span>
+                    <span style="height: 84%;"></span>
+                    <span style="height: 76%;"></span>
+                    <span style="height: 92%;"></span>
+                  </div>
+                </div>
+
+                <div class="wireframe-agent">
+                  <div>
+                    <div class="sublabel" style="margin-top: 0;">%28 · Midas Agent</div>
+                    <p class="why-text" style="font-size: 11.5px; margin-top: 4px;">Ses / Doğal Dil Kenar Paneli</p>
+                  </div>
+                  <div class="wireframe-pill">🎙️ Ses veya Prompt Girişi</div>
+                  <div class="wireframe-pill">📐 Çizim &amp; Eğitim Yanıtı</div>
+                  <div class="wireframe-approve">✓ Tek Tıkla Onayla</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rationale-stack">
+              <div class="rationale-item">
+                <strong>1. Sabit Kenar Paneli (Split-View)</strong>
+                <span>Grafik kapanmadan aynı anda komut verilir, çizim görülür ve bağlam içinde öğrenilir.</span>
+              </div>
+              <div class="rationale-item">
+                <strong>2. İnsan Onayı (Human-in-the-Loop)</strong>
+                <span>Agent alarmı ve çizimi hazırlar; son onay her zaman tek tıkla kullanıcıdadır.</span>
+              </div>
+              <div class="rationale-item">
+                <strong>3. Çoklu Girdi (Metin + Ses)</strong>
+                <span>Klavyeyle hızlı prompt veya sesli komutla onlarca menü adımı sıfırlanır.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>05 · Web Arayüz Yaklaşımı &amp; Tasarım Kararları</span>
+          <span>Sonraki: 06 · Özet &amp; Kapanış →</span>
+        </footer>
+      </article>
+
+      <!-- SLAYT 7: 06 · ÖZET & KAPANIŞ -->
+      <article class="slide" data-slide="7">
+        <header>
+          <div class="slide-eyebrow">Bölüm 06 · Özet</div>
+          <h2 class="slide-title">06 · Özet &amp; Kapanış</h2>
+          <p class="slide-subtitle">Karmaşık web araçlarını Midas sadeliğiyle herkes için erişilebilir kılmak</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="deck-card">
+              <div class="deck-card__head">
+                <h3 class="deck-card__title">01 · Problem</h3>
+                <span class="midas-badge">Neden?</span>
+              </div>
+              <p class="deck-card__text">
+                Web trading güçlü ama fazla karmaşık; kullanıcı indikatör, çizim ve alarm menüleri arasında kayboluyor.
+              </p>
+            </div>
+
+            <div class="deck-card">
+              <div class="deck-card__head">
+                <h3 class="deck-card__title">02 · Çözüm</h3>
+                <span class="midas-badge">Ne?</span>
+              </div>
+              <p class="deck-card__text">
+                Kenarda doğal dil ve ses destekli <strong>Midas Agent</strong>: Senin yerine uygulasın, öğretsin; sen tek tıkla onayla.
+              </p>
+            </div>
+
+            <div class="deck-card">
+              <div class="deck-card__head">
+                <h3 class="deck-card__title">03 · Vizyon</h3>
+                <span class="midas-badge">Yarın?</span>
+              </div>
+              <p class="deck-card__text">
+                Bugün çizim, alarm ve eğitimle başla; yarın doğal dille onaylı emirler ve kişisel trading botlarına ölçekle.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Midas Web Platformu · Midas Agent</span>
+          <span>Teşekkürler</span>
+        </footer>
+      </article>
+
+    </section>
+  </main>
+
+  <nav class="deck-nav" aria-label="Slayt Kontrolleri">
+    <button class="midas-btn midas-btn--ghost" id="prevBtn" type="button">← Önceki</button>
+    <div class="dots" id="dots"></div>
+    <button class="midas-btn midas-btn--ghost" id="nextBtn" type="button">Sonraki →</button>
+    <span class="kbd-hint">← / → veya Space · T: Tema · F: Tam Ekran</span>
+  </nav>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const dotsWrap = document.getElementById('dots');
+      const counter = document.getElementById('slideCounter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const themeToggle = document.getElementById('themeToggle');
+      const fullscreenToggle = document.getElementById('fullscreenToggle');
+      let current = 0;
+
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dot' + (idx === 0 ? ' is-active' : '');
+        dot.setAttribute('aria-label', 'Slayt ' + (idx + 1));
+        dot.addEventListener('click', () => goTo(idx));
+        dotsWrap.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsWrap.querySelectorAll('.dot'));
+
+      function goTo(index) {
+        const next = Math.max(0, Math.min(slides.length - 1, index));
+        slides[current].classList.remove('is-active');
+        dots[current].classList.remove('is-active');
+        current = next;
+        slides[current].classList.add('is-active');
+        dots[current].classList.add('is-active');
+        const num = String(current + 1).padStart(2, '0');
+        const total = String(slides.length).padStart(2, '0');
+        counter.textContent = num + ' / ' + total;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+      }
+
+      function toggleTheme() {
+        const root = document.documentElement;
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        themeToggle.textContent = isDark ? 'Tema: Açık' : 'Tema: Koyu';
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      }
+
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+      themeToggle.addEventListener('click', toggleTheme);
+      fullscreenToggle.addEventListener('click', toggleFullscreen);
+
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key.toLowerCase() === 't') {
+          toggleTheme();
+        } else if (e.key.toLowerCase() === 'f') {
+          toggleFullscreen();
+        }
+      });
+
+      goTo(0);
+    })();
+  </script>
+</body>
+</html>

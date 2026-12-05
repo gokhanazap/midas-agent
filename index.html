@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Midas Atlas × Midas Agent — Web Platformu Prototipi</title>
+  <link rel="stylesheet" href="midas-tokens.css" />
+  <style>
+    body {
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+    }
+
+    /* Top Bar */
+    .atlas-topbar {
+      height: 54px;
+      padding: 0 18px;
+      background: var(--surface-dark);
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--midas-indigo);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: var(--shadow-indigo);
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    /* Ticker Pills */
+    .ticker-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .ticker-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ticker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-dark);
+      border: 1px solid var(--border-dark);
+      color: var(--text-on-dark-muted);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ticker-pill:hover {
+      border-color: var(--midas-indigo-soft);
+      color: #FFFFFF;
+    }
+
+    .ticker-pill.is-active {
+      background: rgba(73, 89, 234, 0.18);
+      border-color: var(--midas-indigo);
+      color: #FFFFFF;
+    }
+
+    .ticker-pill .chg-up { color: var(--up); }
+    .ticker-pill .chg-down { color: var(--down); }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-group {
+      display: inline-flex;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .tf-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-on-dark-muted);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .tf-btn.is-active {
+      background: var(--surface-dark-2);
+      color: #FFFFFF;
+    }
+
+    .market-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-dark);
+      border: 1px solid var(--border-dark);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-on-dark-muted);
+    }
+
+    /* Main Split-View: 72% Chart + 28% Midas Agent */
+    .split-shell {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 72fr 28fr;
+      min-height: 0;
+    }
+
+    /* Left: Chart Column */
+    .chart-stage {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      border-right: 1px solid var(--border-dark);
+      background: var(--bg-dark);
+    }
+
+    .chart-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-dark);
+      background: var(--surface-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .symbol-headline {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .symbol-code {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .symbol-name {
+      font-size: 12.5px;
+      color: var(--text-on-dark-muted);
+      font-weight: 500;
+    }
+
+    .symbol-price {
+      font-size: 19px;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .symbol-chg {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .ohlc-readout {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-on-dark-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ohlc-readout b {
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-left: 3px;
+    }
+
+    .canvas-wrap {
+      flex: 1;
+      position: relative;
+      min-height: 0;
+      background: #101114;
+    }
+
+    canvas#chartCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    /* Education Floating Note inside Chart */
+    .edu-callout {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      max-width: 340px;
+      background: rgba(22, 23, 28, 0.94);
+      border: 1px solid var(--midas-indigo);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(8px);
+      display: none;
+      z-index: 5;
+    }
+
+    .edu-callout.is-visible {
+      display: block;
+      animation: fadeUp 0.18s ease;
+    }
+
+    .edu-callout__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--midas-indigo-soft);
+      margin-bottom: 6px;
+    }
+
+    .edu-callout__close {
+      background: transparent;
+      border: 0;
+      color: var(--text-on-dark-muted);
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .edu-callout__body {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #E6E9F0;
+    }
+
+    /* Chart Bottom Bar: Active Drawings & Active Alerts */
+    .chart-bottom-bar {
+      min-height: 52px;
+      padding: 8px 18px;
+      background: var(--surface-dark);
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .strip-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .strip-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-on-dark-muted);
+    }
+
+    .chip-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-dark-2);
+      border: 1px solid var(--border-dark);
+      color: #FFFFFF;
+    }
+
+    .chip-tag--indigo {
+      background: rgba(73, 89, 234, 0.2);
+      border-color: rgba(144, 160, 255, 0.45);
+      color: #E4E7FF;
+    }
+
+    .chip-tag button {
+      background: transparent;
+      border: 0;
+      color: var(--text-on-dark-muted);
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    .chip-tag button:hover {
+      color: #FFFFFF;
+    }
+
+    .empty-strip {
+      font-size: 12px;
+      color: var(--text-on-dark-muted);
+    }
+
+    /* Right: Midas Agent Sidebar */
+    .agent-panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-dark);
+      min-width: 310px;
+      min-height: 0;
+    }
+
+    .agent-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .agent-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .agent-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, var(--midas-indigo), var(--midas-indigo-hover));
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--up);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 200, 117, 0.12);
+    }
+
+    .quick-prompts {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .quick-chip {
+      border: 1px solid var(--border-dark);
+      background: var(--bg-dark);
+      color: #D8DDE5;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .quick-chip:hover {
+      border-color: var(--midas-indigo);
+      background: rgba(73, 89, 234, 0.15);
+      color: #FFFFFF;
+    }
+
+    /* Chat Feed */
+    .agent-feed {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      animation: fadeUp 0.18s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg--user {
+      align-items: flex-end;
+    }
+
+    .msg--agent {
+      align-items: flex-start;
+    }
+
+    .bubble {
+      max-width: 92%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .msg--user .bubble {
+      background: var(--midas-indigo);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg--agent .bubble {
+      background: var(--surface-dark-2);
+      border: 1px solid var(--border-dark);
+      color: #EAEDF4;
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble ul {
+      margin: 6px 0 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Human-in-the-Loop Confirmation Card */
+    .confirm-card {
+      width: 100%;
+      background: var(--bg-dark);
+      border: 1.5px solid var(--midas-indigo);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .confirm-card.is-done {
+      border-color: var(--up);
+      background: rgba(0, 200, 117, 0.06);
+    }
+
+    .confirm-card.is-cancelled {
+      border-color: var(--border-dark);
+      opacity: 0.65;
+    }
+
+    .confirm-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--midas-indigo-soft);
+    }
+
+    .confirm-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      font-size: 11.5px;
+    }
+
+    .confirm-cell {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+
+    .confirm-cell span {
+      display: block;
+      font-size: 10px;
+      color: var(--text-on-dark-muted);
+    }
+
+    .confirm-cell strong {
+      font-size: 12px;
+      color: #FFFFFF;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .confirm-actions button {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-approve {
+      background: var(--midas-indigo);
+      color: #FFFFFF;
+    }
+
+    .btn-approve:hover {
+      background: var(--midas-indigo-hover);
+    }
+
+    .btn-cancel {
+      background: transparent;
+      border-color: var(--border-dark) !important;
+      color: var(--text-on-dark-muted);
+    }
+
+    /* Voice Listening Banner */
+    .voice-wave {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 14px 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(73, 89, 234, 0.18);
+      border: 1px solid var(--midas-indigo);
+      font-size: 12px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .voice-wave.is-active {
+      display: flex;
+    }
+
+    .wave-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 16px;
+    }
+
+    .wave-bars span {
+      width: 3px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--midas-indigo-soft);
+      animation: bounceWave 0.7s infinite ease-in-out;
+    }
+
+    .wave-bars span:nth-child(2) { animation-delay: 0.12s; }
+    .wave-bars span:nth-child(3) { animation-delay: 0.24s; }
+    .wave-bars span:nth-child(4) { animation-delay: 0.36s; }
+
+    @keyframes bounceWave {
+      0%, 100% { height: 5px; }
+      50% { height: 16px; }
+    }
+
+    /* Composer */
+    .agent-composer {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      background: var(--surface-dark);
+    }
+
+    .agent-input {
+      flex: 1;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-dark);
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .agent-input:focus {
+      border-color: var(--midas-indigo);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-dark);
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn--voice.is-listening {
+      background: var(--midas-indigo);
+      border-color: var(--midas-indigo-soft);
+    }
+
+    .icon-btn--send {
+      background: var(--midas-indigo);
+      border-color: var(--midas-indigo);
+      font-weight: 700;
+    }
+
+    .icon-btn--send:hover {
+      background: var(--midas-indigo-hover);
+    }
+
+    @media (max-width: 1024px) {
+      body {
+        height: auto;
+        overflow: auto;
+      }
+      .split-shell {
+        grid-template-columns: 1fr;
+      }
+      .chart-stage {
+        border-right: 0;
+        border-bottom: 1px solid var(--border-dark);
+      }
+      .canvas-wrap {
+        height: 420px;
+      }
+      .agent-panel {
+        height: 520px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="atlas-topbar">
+    <div class="brand-group">
+      <div class="brand-mark">M</div>
+      <span class="brand-name">Midas Atlas</span>
+      <span class="midas-badge midas-badge--solid">Agent</span>
+    </div>
+
+    <div class="ticker-tabs" id="tickerTabs" role="tablist" aria-label="Hisse Seçici"></div>
+
+    <div class="topbar-right">
+      <div class="tf-group" id="tfGroup">
+        <button class="tf-btn" type="button" data-tf="15dk">15dk</button>
+        <button class="tf-btn is-active" type="button" data-tf="1S">1S</button>
+        <button class="tf-btn" type="button" data-tf="1G">1G</button>
+        <button class="tf-btn" type="button" data-tf="1H">1H</button>
+      </div>
+      <span class="market-pill"><span class="status-dot status-dot--up"></span> BIST</span>
+      <span class="market-pill"><span class="status-dot status-dot--up"></span> ABD</span>
+    </div>
+  </header>
+
+  <main class="split-shell">
+    <!-- LEFT 72%: CHART WORKSPACE -->
+    <section class="chart-stage">
+      <div class="chart-header">
+        <div class="symbol-headline">
+          <span class="symbol-code" id="symCode">NVDA</span>
+          <span class="symbol-name" id="symName">NVIDIA Corp.</span>
+          <span class="symbol-price" id="symPrice">$133.64</span>
+          <span class="symbol-chg" id="symChg">+%2.40</span>
+        </div>
+        <div class="ohlc-readout" id="ohlcReadout">
+          <span>A<b id="oVal">-</b></span>
+          <span>Y<b id="hVal">-</b></span>
+          <span>D<b id="lVal">-</b></span>
+          <span>K<b id="cVal">-</b></span>
+        </div>
+      </div>
+
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="chartCanvas"></canvas>
+
+        <div class="edu-callout" id="eduCallout">
+          <div class="edu-callout__head">
+            <span id="eduTitle">🎓 Midas Agent Eğitim Notu</span>
+            <button class="edu-callout__close" id="eduCloseBtn" type="button" title="Kapat">×</button>
+          </div>
+          <div class="edu-callout__body" id="eduBody"></div>
+        </div>
+      </div>
+
+      <div class="chart-bottom-bar">
+        <div class="strip-group" id="drawingsStrip">
+          <span class="strip-label">Aktif Çizimler:</span>
+          <span class="empty-strip">Henüz çizim yok — sağdan Midas Agent'a sor.</span>
+        </div>
+        <div class="strip-group" id="alertsStrip">
+          <span class="strip-label">Aktif Alarmlar:</span>
+          <span class="empty-strip">Onaylı alarm yok.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT 28%: MIDAS AGENT SIDEBAR -->
+    <aside class="agent-panel" aria-label="Midas Agent Asistanı">
+      <div class="agent-head">
+        <div class="agent-title-wrap">
+          <div class="agent-icon">✦</div>
+          <span>Midas Agent</span>
+          <span class="live-pill"><span class="status-dot status-dot--up"></span> Canlı</span>
+        </div>
+        <button class="midas-btn midas-btn--ghost" id="resetChatBtn" type="button" style="padding: 4px 10px; font-size: 11.5px;">Yeni Sohbet</button>
+      </div>
+
+      <div class="quick-prompts">
+        <button class="quick-chip" type="button" data-prompt="Fibonacci çiz">📐 Fibonacci çiz</button>
+        <button class="quick-chip" type="button" data-prompt="Destek direnç ve MA20 çiz">📊 Destek/direnç + MA20</button>
+        <button class="quick-chip" type="button" data-prompt="Destekte alarm kur">🔔 Destekte alarm kur</button>
+        <button class="quick-chip" type="button" data-prompt="Bu grafiği bana öğret">🎓 Bu grafiği bana öğret</button>
+        <button class="quick-chip" type="button" data-prompt="Çizimleri temizle">🧹 Temizle</button>
+      </div>
+
+      <div class="agent-feed" id="agentFeed"></div>
+
+      <div class="voice-wave" id="voiceWave">
+        <span>🎙️ Dinleniyor… Doğal dilde konuşun</span>
+        <div class="wave-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <form class="agent-composer" id="agentForm">
+        <input
+          class="agent-input"
+          id="agentInput"
+          type="text"
+          autocomplete="off"
+          placeholder="Örn: Fibonacci çiz veya 130'a alarm kur..."
+        />
+        <button class="icon-btn icon-btn--voice" id="voiceBtn" type="button" title="Sesli Komut">🎤</button>
+        <button class="icon-btn icon-btn--send" type="submit" title="Gönder">↑</button>
+      </form>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const STOCKS = {
+        NVDA: {
+          code: 'NVDA', name: 'NVIDIA Corp.', currency: '$', price: 133.64, chg: '+%2.40', up: true,
+          seed: 101, base: 121.5, step: 0.9, support: 128.4, resistance: 138.2,
+          eduNote: 'Son 61.8% Fibonacci geri çekilme bölgesinden (128.40$) hacimli alıcı tepkisi geldi. MA20 ortalamasının üzerinde kalınması kısa vadeli pozitif momentumu koruyor.'
+        },
+        THYAO: {
+          code: 'THYAO', name: 'Türk Hava Yolları', currency: '₺', price: 312.50, chg: '+%1.80', up: true,
+          seed: 207, base: 289.0, step: 1.9, support: 302.0, resistance: 324.5,
+          eduNote: '302₺ destek bandından gelen toparlanma sonrası fiyat MA20 üzerinde dengeleniyor. 324.50₺ direnci hacimli geçilirse yukarı trend teyidi güçlenir.'
+        },
+        TSLA: {
+          code: 'TSLA', name: 'Tesla Inc.', currency: '$', price: 405.31, chg: '-%1.20', up: false,
+          seed: 319, base: 378.0, step: 2.6, support: 394.0, resistance: 422.8,
+          eduNote: '422.80$ direncinden gelen kâr satışları fiyatı MA20 desteğine yaklaştırdı. 394$ seviyesi alıcıların savunduğu ana taban olarak izleniyor.'
+        },
+        AAPL: {
+          code: 'AAPL', name: 'Apple Inc.', currency: '$', price: 244.86, chg: '+%0.90', up: true,
+          seed: 433, base: 231.5, step: 1.1, support: 238.5, resistance: 249.4,
+          eduNote: 'Yatay sıkışma bandının üst sınırına yakın ilerliyor. MA20 eğrisinin yukarı dönmesi kırılım ihtimalini destekleyen sade bir trend sinyalidir.'
+        }
+      };
+
+      function buildCandles(stock, tfFactor) {
+        const candles = [];
+        let s = stock.seed * tfFactor;
+        function rand() {
+          s = (s * 1664525 + 1013904223) % 4294967296;
+          return s / 4294967296;
+        }
+        let prev = stock.base;
+        const count = 55;
+        for (let i = 0; i < count; i++) {
+          const drift = (i > 22 && i < 36) ? -stock.step * 0.16 : stock.step * 0.24;
+          const delta = (rand() - 0.47) * stock.step * 1.45 + drift;
+          const open = prev;
+          let close = Math.max(stock.base * 0.85, open + delta);
+          if (i === count - 1) close = stock.price;
+          const wickUp = rand() * stock.step * 0.75;
+          const wickDown = rand() * stock.step * 0.75;
+          const high = Math.max(open, close) + wickUp;
+          const low = Math.min(open, close) - wickDown;
+          const vol = 20 + rand() * 80 + (i === 34 ? 45 : 0);
+          candles.push({ open, high, low, close, vol, idx: i });
+          prev = close;
+        }
+        return candles;
+      }
+
+      const state = {
+        activeSymbol: 'NVDA',
+        tf: '1S',
+        tfFactor: 1,
+        candles: [],
+        hoverIdx: null,
+        overlays: {
+          fib: false,
+          sr: false,
+          ma20: false,
+          edu: false
+        },
+        alerts: {
+          NVDA: [],
+          THYAO: [],
+          TSLA: [],
+          AAPL: []
+        },
+        voiceIndex: 0
+      };
+
+      const canvas = document.getElementById('chartCanvas');
+      const canvasWrap = document.getElementById('canvasWrap');
+      const ctx = canvas.getContext('2d');
+      const tickerTabs = document.getElementById('tickerTabs');
+      const agentFeed = document.getElementById('agentFeed');
+      const agentForm = document.getElementById('agentForm');
+      const agentInput = document.getElementById('agentInput');
+      const voiceBtn = document.getElementById('voiceBtn');
+      const voiceWave = document.getElementById('voiceWave');
+      const eduCallout = document.getElementById('eduCallout');
+      const eduBody = document.getElementById('eduBody');
+
+      function fmtPrice(val, stock = STOCKS[state.activeSymbol]) {
+        return stock.currency + Number(val).toFixed(2);
+      }
+
+      function renderTickerTabs() {
+        tickerTabs.innerHTML = '';
+        Object.values(STOCKS).forEach((st) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ticker-pill' + (st.code === state.activeSymbol ? ' is-active' : '');
+          btn.innerHTML = `<span>${st.code}</span><span>${fmtPrice(st.price, st)}</span><span class="${st.up ? 'chg-up' : 'chg-down'}">${st.chg}</span>`;
+          btn.addEventListener('click', () => selectStock(st.code));
+          tickerTabs.appendChild(btn);
+        });
+      }
+
+      function updateHeader() {
+        const st = STOCKS[state.activeSymbol];
+        document.getElementById('symCode').textContent = st.code;
+        document.getElementById('symName').textContent = st.name;
+        document.getElementById('symPrice').textContent = fmtPrice(st.price, st);
+        const chgEl = document.getElementById('symChg');
+        chgEl.textContent = st.chg;
+        chgEl.style.color = st.up ? 'var(--up)' : 'var(--down)';
+        updateOHLC(state.candles[state.candles.length - 1]);
+      }
+
+      function updateOHLC(c) {
+        if (!c) return;
+        const st = STOCKS[state.activeSymbol];
+        document.getElementById('oVal').textContent = fmtPrice(c.open, st);
+        document.getElementById('hVal').textContent = fmtPrice(c.high, st);
+        document.getElementById('lVal').textContent = fmtPrice(c.low, st);
+        document.getElementById('cVal').textContent = fmtPrice(c.close, st);
+      }
+
+      function selectStock(code) {
+        state.activeSymbol = code;
+        state.candles = buildCandles(STOCKS[code], state.tfFactor);
+        state.hoverIdx = null;
+        renderTickerTabs();
+        updateHeader();
+        if (state.overlays.edu) {
+          eduBody.textContent = STOCKS[code].eduNote;
+        }
+        renderStrips();
+        drawChart();
+        addAgentMessage(`Bağlam <strong>${code}</strong> hissesine güncellendi. Grafik üstünde çizim, alarm veya analiz eğitimi isteyebilirsin.`);
+      }
+
+      function renderStrips() {
+        const dStrip = document.getElementById('drawingsStrip');
+        const activeDrawings = [];
+        if (state.overlays.fib) activeDrawings.push({ key: 'fib', label: '📐 Fibonacci' });
+        if (state.overlays.sr) activeDrawings.push({ key: 'sr', label: '📊 Destek & Direnç' });
+        if (state.overlays.ma20) activeDrawings.push({ key: 'ma20', label: '〰️ MA20' });
+        if (state.overlays.edu) activeDrawings.push({ key: 'edu', label: '🎓 Eğitim İşareti' });
+
+        dStrip.innerHTML = '<span class="strip-label">Aktif Çizimler:</span>';
+        if (activeDrawings.length === 0) {
+          dStrip.innerHTML += '<span class="empty-strip">Henüz çizim yok — sağdan Midas Agent\'a sor.</span>';
+        } else {
+          activeDrawings.forEach((d) => {
+            const tag = document.createElement('span');
+            tag.className = 'chip-tag';
+            tag.innerHTML = `${d.label} <button type="button" aria-label="Kaldır">×</button>`;
+            tag.querySelector('button').addEventListener('click', () => {
+              state.overlays[d.key] = false;
+              if (d.key === 'edu') eduCallout.classList.remove('is-visible');
+              renderStrips();
+              drawChart();
+            });
+            dStrip.appendChild(tag);
+          });
+        }
+
+        const aStrip = document.getElementById('alertsStrip');
+        const alerts = state.alerts[state.activeSymbol];
+        aStrip.innerHTML = '<span class="strip-label">Aktif Alarmlar:</span>';
+        if (alerts.length === 0) {
+          aStrip.innerHTML += '<span class="empty-strip">Onaylı alarm yok.</span>';
+        } else {
+          alerts.forEach((al, idx) => {
+            const tag = document.createElement('span');
+            tag.className = 'chip-tag chip-tag--indigo';
+            tag.innerHTML = `🔔 ${fmtPrice(al.price)} (${al.cond}) <button type="button" aria-label="Sil">×</button>`;
+            tag.querySelector('button').addEventListener('click', () => {
+              alerts.splice(idx, 1);
+              renderStrips();
+              drawChart();
+            });
+            aStrip.appendChild(tag);
+          });
+        }
+      }
+
+      function drawChart() {
+        const rect = canvasWrap.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const w = rect.width;
+        const h = rect.height;
+        const padL = 18;
+        const padR = 78;
+        const padT = 22;
+        const padB = 34;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const candles = state.candles;
+        const st = STOCKS[state.activeSymbol];
+
+        ctx.clearRect(0, 0, w, h);
+
+        let minP = Math.min(...candles.map(c => c.low), st.support);
+        let maxP = Math.max(...candles.map(c => c.high), st.resistance);
+        state.alerts[state.activeSymbol].forEach(al => {
+          minP = Math.min(minP, al.price);
+          maxP = Math.max(maxP, al.price);
+        });
+        const margin = (maxP - minP) * 0.12 || 1;
+        minP -= margin;
+        maxP += margin;
+
+        const yForPrice = (p) => padT + ((maxP - p) / (maxP - minP)) * plotH;
+        const priceForY = (y) => maxP - ((y - padT) / plotH) * (maxP - minP);
+        const stepX = plotW / candles.length;
+
+        // Grid lines + right price axis
+        ctx.font = '600 11px Inter, sans-serif';
+        for (let g = 0; g <= 5; g++) {
+          const gy = padT + (plotH / 5) * g;
+          const gp = priceForY(gy);
+          ctx.strokeStyle = 'rgba(43, 42, 53, 0.7)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(padL, gy);
+          ctx.lineTo(w - padR, gy);
+          ctx.stroke();
+
+          ctx.fillStyle = '#A1A7B2';
+          ctx.textAlign = 'left';
+          ctx.fillText(fmtPrice(gp, st), w - padR + 8, gy + 4);
+        }
+
+        // Fibonacci Retracement Overlay
+        if (state.overlays.fib) {
+          const hi = Math.max(...candles.map(c => c.high));
+          const lo = Math.min(...candles.map(c => c.low));
+          const levels = [
+            { r: 0, lbl: '0.0%', c: 'rgba(144, 160, 255, 0.75)', bg: 'rgba(73, 89, 234, 0.05)' },
+            { r: 0.236, lbl: '23.6%', c: 'rgba(0, 200, 117, 0.75)', bg: 'rgba(0, 200, 117, 0.05)' },
+            { r: 0.382, lbl: '38.2%', c: 'rgba(252, 185, 0, 0.8)', bg: 'rgba(252, 185, 0, 0.05)' },
+            { r: 0.5, lbl: '50.0%', c: 'rgba(144, 160, 255, 0.9)', bg: 'rgba(73, 89, 234, 0.09)' },
+            { r: 0.618, lbl: '61.8% (Altın Oran)', c: '#6D7AEE', bg: 'rgba(73, 89, 234, 0.14)' },
+            { r: 1, lbl: '100%', c: 'rgba(234, 57, 67, 0.75)', bg: 'transparent' }
+          ];
+          levels.forEach((lv, i) => {
+            const p = hi - (hi - lo) * lv.r;
+            const y = yForPrice(p);
+            if (i < levels.length - 1) {
+              const nextP = hi - (hi - lo) * levels[i + 1].r;
+              const nextY = yForPrice(nextP);
+              ctx.fillStyle = lv.bg;
+              ctx.fillRect(padL, y, plotW, nextY - y);
+            }
+            ctx.strokeStyle = lv.c;
+            ctx.lineWidth = lv.r === 0.618 ? 1.6 : 1;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(padL, y);
+            ctx.lineTo(w - padR, y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = lv.c;
+            ctx.font = '600 10.5px Inter, sans-serif';
+            ctx.fillText(`Fib ${lv.lbl} · ${fmtPrice(p, st)}`, padL + 8, y - 4);
+          });
+        }
+
+        // Support & Resistance Lines
+        if (state.overlays.sr) {
+          const drawSR = (price, label, color) => {
+            const y = yForPrice(price);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(padL, y);
+            ctx.lineTo(w - padR, y);
+            ctx.stroke();
+
+            ctx.fillStyle = color;
+            ctx.fillRect(padL + 8, y - 18, 148, 16);
+            ctx.fillStyle = '#101114';
+            ctx.font = '700 10.5px Inter, sans-serif';
+            ctx.fillText(`${label}: ${fmtPrice(price, st)}`, padL + 13, y - 6);
+          };
+          drawSR(st.support, 'DESTEK', '#00C875');
+          drawSR(st.resistance, 'DİRENÇ', '#EA3943');
+        }
+
+        // Volume Bars (bottom 18% of plot)
+        const maxVol = Math.max(...candles.map(c => c.vol));
+        candles.forEach((c, i) => {
+          const x = padL + i * stepX + stepX * 0.5;
+          const vh = (c.vol / maxVol) * (plotH * 0.17);
+          const isUp = c.close >= c.open;
+          ctx.fillStyle = isUp ? 'rgba(0, 200, 117, 0.22)' : 'rgba(234, 57, 67, 0.22)';
+          ctx.fillRect(x - stepX * 0.3, padT + plotH - vh, stepX * 0.6, vh);
+        });
+
+        // Candlesticks
+        const bodyW = Math.max(4, stepX * 0.56);
+        candles.forEach((c, i) => {
+          const cx = padL + i * stepX + stepX * 0.5;
+          const isUp = c.close >= c.open;
+          const color = isUp ? '#00C875' : '#EA3943';
+          const yHigh = yForPrice(c.high);
+          const yLow = yForPrice(c.low);
+          const yOpen = yForPrice(c.open);
+          const yClose = yForPrice(c.close);
+
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(cx, yHigh);
+          ctx.lineTo(cx, yLow);
+          ctx.stroke();
+
+          ctx.fillStyle = color;
+          const top = Math.min(yOpen, yClose);
+          const bh = Math.max(2, Math.abs(yClose - yOpen));
+          ctx.fillRect(cx - bodyW / 2, top, bodyW, bh);
+        });
+
+        // MA20 Curve
+        if (state.overlays.ma20) {
+          ctx.strokeStyle = '#90A0FF';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          let started = false;
+          for (let i = 0; i < candles.length; i++) {
+            const winStart = Math.max(0, i - 19);
+            const slice = candles.slice(winStart, i + 1);
+            const avg = slice.reduce((acc, cur) => acc + cur.close, 0) / slice.length;
+            const x = padL + i * stepX + stepX * 0.5;
+            const y = yForPrice(avg);
+            if (!started) { ctx.moveTo(x, y); started = true; }
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          const lastSlice = candles.slice(candles.length - 20);
+          const lastAvg = lastSlice.reduce((a, b) => a + b.close, 0) / lastSlice.length;
+          ctx.fillStyle = '#90A0FF';
+          ctx.font = '700 11px Inter, sans-serif';
+          ctx.fillText(`MA20 · ${fmtPrice(lastAvg, st)}`, w - padR - 115, yForPrice(lastAvg) - 8);
+        }
+
+        // Approved Alerts Overlay
+        state.alerts[state.activeSymbol].forEach((al) => {
+          const ay = yForPrice(al.price);
+          ctx.strokeStyle = '#4959EA';
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.moveTo(padL, ay);
+          ctx.lineTo(w - padR, ay);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = '#4959EA';
+          ctx.fillRect(w - padR - 134, ay - 20, 128, 18);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 10.5px Inter, sans-serif';
+          ctx.fillText(`🔔 Alarm: ${fmtPrice(al.price, st)}`, w - padR - 128, ay - 7);
+        });
+
+        // Education Pin on Key Turning Candle (#34)
+        if (state.overlays.edu) {
+          const pinIdx = 34;
+          const pc = candles[pinIdx];
+          const px = padL + pinIdx * stepX + stepX * 0.5;
+          const py = yForPrice(pc.low) + 14;
+          ctx.fillStyle = '#4959EA';
+          ctx.beginPath();
+          ctx.arc(px, py, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 11px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('!', px, py + 4);
+          ctx.textAlign = 'left';
+        }
+
+        // Current Price Badge on Axis
+        const lastY = yForPrice(st.price);
+        ctx.fillStyle = st.up ? '#00C875' : '#EA3943';
+        ctx.fillRect(w - padR + 4, lastY - 10, 68, 20);
+        ctx.fillStyle = '#101114';
+        ctx.font = '700 11px Inter, sans-serif';
+        ctx.fillText(fmtPrice(st.price, st), w - padR + 8, lastY + 4);
+
+        // Hover Crosshair
+        if (state.hoverIdx !== null && candles[state.hoverIdx]) {
+          const hc = candles[state.hoverIdx];
+          const hx = padL + state.hoverIdx * stepX + stepX * 0.5;
+          const hy = yForPrice(hc.close);
+          ctx.strokeStyle = 'rgba(161, 167, 178, 0.55)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(hx, padT);
+          ctx.lineTo(hx, padT + plotH);
+          ctx.moveTo(padL, hy);
+          ctx.lineTo(w - padR, hy);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = '#2B2A35';
+          ctx.fillRect(w - padR + 4, hy - 10, 68, 20);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText(fmtPrice(hc.close, st), w - padR + 8, hy + 4);
+        }
+      }
+
+      // Mouse Crosshair
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const padL = 18;
+        const padR = 78;
+        const plotW = rect.width - padL - padR;
+        if (x < padL || x > rect.width - padR) {
+          state.hoverIdx = null;
+          updateOHLC(state.candles[state.candles.length - 1]);
+          drawChart();
+          return;
+        }
+        const idx = Math.max(0, Math.min(state.candles.length - 1, Math.floor(((x - padL) / plotW) * state.candles.length)));
+        state.hoverIdx = idx;
+        updateOHLC(state.candles[idx]);
+        drawChart();
+      });
+
+      canvas.addEventListener('mouseleave', () => {
+        state.hoverIdx = null;
+        updateOHLC(state.candles[state.candles.length - 1]);
+        drawChart();
+      });
+
+      // Chat Helpers
+      function scrollFeed() {
+        agentFeed.scrollTop = agentFeed.scrollHeight;
+      }
+
+      function addUserMessage(text) {
+        const wrap = document.createElement('div');
+        wrap.className = 'msg msg--user';
+        wrap.innerHTML = `<div class="bubble"></div>`;
+        wrap.querySelector('.bubble').textContent = text;
+        agentFeed.appendChild(wrap);
+        scrollFeed();
+      }
+
+      function addAgentMessage(html) {
+        const wrap = document.createElement('div');
+        wrap.className = 'msg msg--agent';
+        wrap.innerHTML = `<div class="bubble">${html}</div>`;
+        agentFeed.appendChild(wrap);
+        scrollFeed();
+        return wrap;
+      }
+
+      function addAlertConfirmCard(stock, targetPrice, condText) {
+        const msg = document.createElement('div');
+        msg.className = 'msg msg--agent';
+
+        const card = document.createElement('div');
+        card.className = 'confirm-card';
+        card.innerHTML = `
+          <div class="confirm-card__head">
+            <span>🔔 Onay Bekleyen Alarm</span>
+            <span>Human-in-the-Loop</span>
+          </div>
+          <div class="confirm-grid">
+            <div class="confirm-cell"><span>Hisse</span><strong>${stock.code}</strong></div>
+            <div class="confirm-cell"><span>Hedef</span><strong>${fmtPrice(targetPrice, stock)}</strong></div>
+            <div class="confirm-cell"><span>Koşul</span><strong>${condText}</strong></div>
+          </div>
+          <div class="confirm-actions">
+            <button class="btn-approve" type="button">✓ Alarmı Onayla</button>
+            <button class="btn-cancel" type="button">İptal</button>
+          </div>
+        `;
+
+        const approveBtn = card.querySelector('.btn-approve');
+        const cancelBtn = card.querySelector('.btn-cancel');
+
+        approveBtn.addEventListener('click', () => {
+          state.alerts[stock.code].push({ price: targetPrice, cond: condText });
+          card.classList.add('is-done');
+          card.querySelector('.confirm-card__head').innerHTML = '<span>✓ Alarm Onaylandı</span><span>Grafiğe Eklendi</span>';
+          card.querySelector('.confirm-actions').remove();
+          renderStrips();
+          drawChart();
+        });
+
+        cancelBtn.addEventListener('click', () => {
+          card.classList.add('is-cancelled');
+          card.querySelector('.confirm-card__head').innerHTML = '<span>✕ İptal Edildi</span><span>İşlem Yapılmadı</span>';
+          card.querySelector('.confirm-actions').remove();
+        });
+
+        msg.appendChild(card);
+        agentFeed.appendChild(msg);
+        scrollFeed();
+      }
+
+      function handleCommand(raw) {
+        const text = raw.trim();
+        if (!text) return;
+        addUserMessage(text);
+        const q = text.toLowerCase();
+        const st = STOCKS[state.activeSymbol];
+
+        if (q.includes('temizle') || q.includes('sil') || q.includes('sıfırla')) {
+          state.overlays = { fib: false, sr: false, ma20: false, edu: false };
+          eduCallout.classList.remove('is-visible');
+          renderStrips();
+          drawChart();
+          addAgentMessage('Tüm grafik çizimleri temizlendi. Yeni bir analiz isteyebilirsin.');
+          return;
+        }
+
+        if (q.includes('fib')) {
+          state.overlays.fib = true;
+          renderStrips();
+          drawChart();
+          addAgentMessage(
+            `<strong>${st.code}</strong> için Fibonacci geri çekilme seviyeleri çizildi.<ul><li><strong>61.8% Altın Oran</strong> genellikle alıcıların en güçlü tepki verdiği ana destek bölgesidir.</li></ul>`
+          );
+          return;
+        }
+
+        if (q.includes('destek') && (q.includes('alarm') || q.includes('kur') || q.includes('haber'))) {
+          addAgentMessage(`<strong>${st.code}</strong> için güncel ana destek seviyesi <strong>${fmtPrice(st.support, st)}</strong>. Alarm taslağını hazırladım, onaylaman yeterli:`);
+          addAlertConfirmCard(st, st.support, 'Düşerse');
+          return;
+        }
+
+        if (q.includes('alarm') || q.includes('haber ver') || q.includes('düşerse') || q.includes('çıkarsa')) {
+          const match = text.match(/(\d+(?:[.,]\d+)?)/);
+          const target = match ? parseFloat(match[1].replace(',', '.')) : st.support;
+          const cond = target >= st.price ? 'Çıkarsa' : 'Düşerse';
+          addAgentMessage(`<strong>${st.code}</strong> için <strong>${fmtPrice(target, st)}</strong> seviyesine alarm hazırladım. Onayını bekliyorum:`);
+          addAlertConfirmCard(st, target, cond);
+          return;
+        }
+
+        if (q.includes('destek') || q.includes('direnç') || q.includes('ma20') || q.includes('ortalama') || q.includes('çiz')) {
+          state.overlays.sr = true;
+          state.overlays.ma20 = true;
+          renderStrips();
+          drawChart();
+          addAgentMessage(
+            `<strong>${st.code}</strong> grafiğine <strong>Destek (${fmtPrice(st.support, st)})</strong>, <strong>Direnç (${fmtPrice(st.resistance, st)})</strong> ve <strong>MA20</strong> eklendi.`
+          );
+          return;
+        }
+
+        if (q.includes('öğret') || q.includes('nedir') || q.includes('rsi') || q.includes('anlat') || q.includes('neden') || q.includes('eğitim')) {
+          state.overlays.sr = true;
+          state.overlays.ma20 = true;
+          state.overlays.edu = true;
+          eduBody.textContent = st.eduNote;
+          eduCallout.classList.add('is-visible');
+          renderStrips();
+          drawChart();
+          addAgentMessage(
+            `Grafik üzerinde kritik dönüş mumunu (<strong>!</strong>) işaretledim:<ul><li><strong>Trend:</strong> Fiyat MA20 ortalamasının üzerinde/çevresinde dengeleniyor.</li><li><strong>Destek:</strong> ${fmtPrice(st.support, st)} bölgesi alıcı tabanı.</li><li><strong>Direnç:</strong> ${fmtPrice(st.resistance, st)} üstü kapanış kırılım sinyali verir.</li></ul>`
+          );
+          return;
+        }
+
+        if (q.includes('al') || q.includes('sat') || q.includes('emir') || q.includes('bot')) {
+          addAgentMessage(
+            `<strong>Faz 2 Vizyonu:</strong> Doğal dille onaylı emir ve kişisel trading botları bir sonraki aşamada açılacak. Şu an Day-1 kapsamında grafik çizimi, onaylı alarm ve anlık eğitim aktif.`
+          );
+          return;
+        }
+
+        // Default helpful response
+        addAgentMessage(
+          `Bunu senin için <strong>${st.code}</strong> grafiğinde uygulayabilirim. Örnek olarak: <em>"Fibonacci çiz"</em>, <em>"Destek direnç ve MA20 ekle"</em> veya <em>"${Math.round(st.support)}'a alarm kur"</em> yazabilirsin.`
+        );
+      }
+
+      // Form Submit
+      agentForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = agentInput.value;
+        agentInput.value = '';
+        handleCommand(val);
+      });
+
+      // Quick Chips
+      document.querySelectorAll('.quick-chip').forEach((btn) => {
+        btn.addEventListener('click', () => handleCommand(btn.getAttribute('data-prompt')));
+      });
+
+      // Voice Command Simulation
+      const VOICE_DEMOS = [
+        () => `${state.activeSymbol} için Fibonacci çiz`,
+        () => `${Math.round(STOCKS[state.activeSymbol].support)} seviyesine düşerse alarm kur`,
+        () => `Bu grafiği bana sade şekilde öğret`
+      ];
+
+      voiceBtn.addEventListener('click', () => {
+        if (voiceBtn.classList.contains('is-listening')) return;
+        voiceBtn.classList.add('is-listening');
+        voiceWave.classList.add('is-active');
+        setTimeout(() => {
+          voiceBtn.classList.remove('is-listening');
+          voiceWave.classList.remove('is-active');
+          const spoken = VOICE_DEMOS[state.voiceIndex % VOICE_DEMOS.length]();
+          state.voiceIndex++;
+          handleCommand(spoken);
+        }, 1400);
+      });
+
+      // Timeframe Switch
+      document.getElementById('tfGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('.tf-btn');
+        if (!btn) return;
+        document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const map = { '15dk': 1, '1S': 2, '1G': 3, '1H': 4 };
+        state.tf = btn.getAttribute('data-tf');
+        state.tfFactor = map[state.tf] || 1;
+        state.candles = buildCandles(STOCKS[state.activeSymbol], state.tfFactor);
+        updateHeader();
+        drawChart();
+      });
+
+      document.getElementById('eduCloseBtn').addEventListener('click', () => {
+        state.overlays.edu = false;
+        eduCallout.classList.remove('is-visible');
+        renderStrips();
+        drawChart();
+      });
+
+      document.getElementById('resetChatBtn').addEventListener('click', initChat);
+
+      function initChat() {
+        agentFeed.innerHTML = '';
+        addAgentMessage(
+          `Merhaba! Ben <strong>Midas Agent</strong>. Onlarca menü gezmeden grafikte çizim yapabilir, onaylı alarm kurabilir veya bu hisseyi benden öğrenebilirsin.<br><br>Yukarıdaki hazır komutlardan birine tıkla ya da 🎤 sesle söyle.`
+        );
+      }
+
+      window.addEventListener('resize', drawChart);
+
+      // Init
+      state.candles = buildCandles(STOCKS[state.activeSymbol], state.tfFactor);
+      renderTickerTabs();
+      updateHeader();
+      renderStrips();
+      initChat();
+      drawChart();
+    })();
+  </script>
+</body>
+</html>
